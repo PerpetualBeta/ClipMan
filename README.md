@@ -115,7 +115,7 @@ git clone https://github.com/PerpetualBeta/jorvik-release.git
 git clone https://github.com/PerpetualBeta/ClipMan.git
 cd ClipMan
 gmake build
-open.build/ClipMan.app
+open .build/ClipMan.app
 ```
 
 ### Dependencies
