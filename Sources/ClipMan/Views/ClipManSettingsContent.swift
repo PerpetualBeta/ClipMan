@@ -3,7 +3,6 @@ import KeyboardShortcuts
 
 struct ClipManSettingsContent: View {
     @AppStorage("maxClipboardItems") private var maxItems: Int = 50
-    @State private var permissionsManager = PermissionsManager()
 
     // Bridge: raw key code/modifiers for JorvikShortcutRecorder
     @State private var keyCode: UInt16 = Self.currentKeyCode()
@@ -66,31 +65,11 @@ struct ClipManSettingsContent: View {
             )
         }
 
-        Section("Permissions") {
-            HStack {
-                VStack(alignment: .leading) {
-                    Text("Accessibility")
-                        .font(.body)
-                    Text("Required to paste items into other apps")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-
-                Spacer()
-
-                if permissionsManager.accessibilityGranted {
-                    Label("Granted", systemImage: "checkmark.circle.fill")
-                        .foregroundStyle(.green)
-                } else {
-                    Button("Grant Access") {
-                        permissionsManager.requestAccessibility()
-                    }
-                }
-            }
-        }
-        .onAppear {
-            permissionsManager.checkAccessibility()
-        }
+        AccessibilityPermissionSettings(
+            appName: "ClipMan",
+            purpose: "pastes clipboards into other apps by sending keystrokes, so it needs the full grant.",
+            caption: "Required to paste items into other apps."
+        )
     }
 
     private static func currentShortcutDescription() -> String {

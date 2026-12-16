@@ -2,6 +2,7 @@ import SwiftUI
 import SwiftData
 import KeyboardShortcuts
 import Sparkle
+import ApplicationServices
 
 /// The entry point. Deliberately not a SwiftUI `App`.
 ///
@@ -180,9 +181,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, Observ
         let context = ModelContext(modelContainer)
         clipboardMonitor.start(modelContext: context)
 
-        let permissions = PermissionsManager()
-        if !permissions.accessibilityGranted {
-            permissions.requestAccessibility()
+        // Ask for Accessibility at launch. Below macOS 27.3 this shows the
+        // system prompt; on 27.3+ it is silent registration (it puts ClipMan
+        // under Recently Requested in the pane's + menu).
+        if !AXIsProcessTrusted() {
+            JorvikPermissionWatcher.promptForAccessibility()
         }
 
         _ = sparkleUpdater  // forces lazy init so Sparkle starts at launch
