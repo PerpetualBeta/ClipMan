@@ -88,7 +88,7 @@ Right-click the clipboard icon in the menu bar and choose **Quit ClipMan**. If y
 
 ## Permissions
 
-- **Accessibility** — required for simulating paste keystrokes (`command` `V`) into the target application. macOS will prompt on first use.
+- **Accessibility** — required for simulating paste keystrokes (`command` `V`) into the target application. Below macOS 27.3 the system prompt appears on first use. On macOS 27.3 and later there is no system prompt: **Grant Access** in Settings explains the flow, which is to add ClipMan under **+ → Recently Requested** and choose **Override System Protections**. A grant of **Choose Apps** does not work for paste simulation and shows as **Limited**.
 
 ## Architecture
 
